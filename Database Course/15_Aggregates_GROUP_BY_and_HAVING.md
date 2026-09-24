@@ -1,4 +1,4 @@
-# 14 — Aggregates, GROUP BY and HAVING
+# 15 — Aggregates, GROUP BY and HAVING
 
 So far, each result row usually represented one stored row. Aggregate functions calculate a result from several rows.
 
@@ -51,9 +51,10 @@ GROUP BY category;
 `GROUP BY category` places rows with the same category into a group. `COUNT(*)` then runs once per group.
 
 ```text
-Accessories: Mouse, Stand, Hub, Cable → count 4
-Office:      Desk Lamp, Monitor Arm   → count 2
-Keyboards:   Mechanical, Old          → count 2
+Accessories: Wireless Mouse, Laptop Stand, HDMI Cable → count 3
+Cameras:     Webcam                                  → count 1
+Keyboards:   Mechanical Keyboard                     → count 1
+Office:      Desk Lamp                               → count 1
 ```
 
 ## 3. More calculations per group
@@ -179,4 +180,3 @@ HAVING COUNT(o.id) >= 2;
 ## Checkpoint
 
 Explain the difference between `WHERE` and `HAVING`, and why a non-aggregated selected column normally belongs in `GROUP BY`.
-
