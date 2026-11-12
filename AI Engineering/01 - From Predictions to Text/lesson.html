@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From predictions to text</title>
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="lesson-data.js"></script>
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div><p class="eyebrow">AI Engineering / Foundations</p><h1>From predictions to text</h1></div>
+    <p class="header-note">Examples become patterns.<br>Patterns become predictions.</p>
+  </header>
+  <nav aria-label="Lesson sections">
+    <button data-screen="model" aria-current="page"><span>01</span> A model</button>
+    <button data-screen="network"><span>02</span> A neural network</button>
+    <button data-screen="language"><span>03</span> A language model</button>
+  </nav>
+
+  <section id="model" class="screen" aria-labelledby="model-title">
+    <div class="section-heading"><div><h2 id="model-title">Learn a relationship.</h2><p>Can a car’s speed help us predict its stopping distance?</p></div><span class="tag">One input → one number</span></div>
+    <div class="workspace">
+      <div class="visual">
+        <div class="chart-heading"><h3>Speed &amp; stopping distance</h3><label class="check-label"><input id="show-check" type="checkbox"> Show 6 kept-aside examples</label></div>
+        <svg id="car-chart" class="main-chart" viewBox="0 0 760 410" role="img" aria-label="Car speed on the horizontal axis and stopping distance on the vertical axis. Select a dot to inspect its prediction."></svg>
+        <div class="legend"><span><i class="dot"></i> Training observation</span><span><i class="line"></i> Prediction</span><span id="car-point-note">Select a dot to compare.</span></div>
+        <div class="replay" data-replay="model"><div class="replay-top"><span class="label">Training replay</span><output id="model-step">Before training</output></div><input id="model-progress" type="range" min="0" max="100" value="0" aria-label="Model training checkpoint"><div class="buttons"><button class="primary" data-play="model">Play training</button><button data-advance="model">Next epoch</button><button data-reset="model">Reset</button></div></div>
+      </div>
+      <aside class="inspector">
+        <div class="inspector-block"><h3>Try a prediction</h3><label for="speed">Speed <output id="speed-label">15 mph</output></label><input id="speed" type="range" min="4" max="25" step="0.5" value="15"><div class="result"><output id="distance-result">—</output><span>predicted stopping distance</span></div><button id="show-line">Show initial prediction</button></div>
+        <div class="inspector-block"><h3>What is learning?</h3><div class="cycle">Predict <span>→</span> Compare <span>→</span> Adjust <span>↺</span></div><p class="small">The calculation stays the same. Its adjustable numbers change.</p><svg id="car-loss" class="loss-chart" viewBox="0 0 320 120" role="img" aria-label="Training error over updates"></svg><p class="metric">Mean squared error <strong id="car-error">—</strong> ft²</p></div>
+        <details><summary>The calculation</summary><p class="formula">distance = speed × multiplier<br>+ starting adjustment</p><p id="car-parameters" class="small"></p></details>
+      </aside>
+    </div>
+    <p class="takeaway"><strong>A model</strong> is a calculation with parameters learned from examples.</p>
+  </section>
+
+  <section id="network" class="screen" aria-labelledby="network-title" hidden>
+    <div class="section-heading"><div><h2 id="network-title">Learn a bending pattern.</h2><p>Cold needs heating. Hot needs cooling. A straight line misses the shape.</p></div><span class="tag">One input → two neurons → one number</span></div>
+    <div class="workspace">
+      <div class="visual">
+        <div class="chart-heading"><h3>Temperature &amp; daily energy</h3><label class="check-label"><input id="show-straight" type="checkbox" checked> Compare a straight line</label></div>
+        <svg id="energy-chart" class="main-chart" viewBox="0 0 760 410" role="img" aria-label="A neural network learns energy demand across outside temperatures"></svg>
+        <div class="legend"><span><i class="dot"></i> Simulated observation</span><span><i class="line"></i> Network prediction</span><span><i class="dashed"></i> Straight-line model</span></div>
+        <div class="replay" data-replay="network"><div class="replay-top"><span class="label">Training replay</span><output id="network-step">Before training</output></div><input id="network-progress" type="range" min="0" max="100" value="0" aria-label="Network training checkpoint"><div class="buttons"><button class="primary" data-play="network">Play training</button><button data-advance="network">Next epoch</button><button data-reset="network">Reset</button></div></div>
+      </div>
+      <aside class="inspector">
+        <div class="inspector-block"><h3>Connected computations</h3><svg id="network-diagram" viewBox="0 0 320 155" role="img" aria-label="One temperature input connects to two neurons, which connect to one energy output"></svg><div class="buttons small-buttons"><button id="neuron-1" aria-pressed="false">Neuron 1</button><button id="neuron-2" aria-pressed="false">Neuron 2</button></div><p class="small">Select a neuron to see its contribution curve. Negative responses become zero.</p></div>
+        <div class="inspector-block"><label for="temperature">Outside temperature <output id="temperature-label">10°C</output></label><input id="temperature" type="range" min="-5" max="40" step="0.5" value="10"><div class="result"><output id="energy-result">—</output><span>predicted daily energy</span></div><p id="energy-sum" class="small"></p></div>
+        <div class="inspector-block"><svg id="energy-loss" class="loss-chart" viewBox="0 0 320 120" role="img" aria-label="Network training error across epochs"></svg><p class="metric">Training error <strong id="energy-error">—</strong> kWh²</p><p class="small">30 simulated observations. 24 train the model; 6 are kept aside.</p></div>
+      </aside>
+    </div>
+    <p class="takeaway"><strong>A neural network</strong> combines learned computations with nonlinear responses.</p>
+  </section>
+
+  <section id="language" class="screen" aria-labelledby="language-title" hidden>
+    <div class="section-heading"><div><h2 id="language-title">Turn predictions into text.</h2><p>Predict the next word. Choose it. Add it to the context. Repeat.</p></div><span class="tag">One probability per possible token</span></div>
+    <div class="workspace language-workspace">
+      <div class="visual word-visual">
+        <div class="chart-heading"><h3>Build a sentence</h3><span id="generation-status" class="small" aria-live="polite">Ready</span></div>
+        <label for="prompt" class="label">Starting text</label><select id="prompt"><option>the server</option><option>the database</option><option>the service</option><option>the application</option><option>the worker</option></select>
+        <div id="generated-text" class="sentence" aria-live="polite"></div>
+        <div class="word-context"><span class="label">Context used now</span><div id="context-tokens" class="tokens"></div></div>
+        <div class="generation-controls"><label for="selection">Choose the next token</label><select id="selection"><option value="sample">Sample by probability</option><option value="greedy">Highest probability</option></select><div class="buttons"><button id="next-word" class="primary">Generate one word</button><button id="continue">Continue</button><button id="reset-text">Reset text</button></div></div>
+        <div class="trace"><span class="label">Selected tokens</span><div id="word-trace" aria-live="polite">Each choice will appear here with its probability.</div></div>
+        <div class="replay" data-replay="language"><div class="replay-top"><span class="label">Training replay</span><output id="language-step">Before training</output></div><input id="language-progress" type="range" min="0" max="60" value="0" aria-label="Language model training checkpoint"><div class="buttons"><button class="primary" data-play="language">Play training</button><button data-advance="language">Next epoch</button><button data-reset="language">Reset</button></div></div>
+      </div>
+      <aside class="inspector">
+        <div class="inspector-block"><h3>What comes next?</h3><p class="small" id="probability-note"></p><div id="probability-bars" aria-label="Next-token probabilities"></div><p class="small">Bars show the 6 most likely tokens. All tokens participate in selection.</p></div>
+        <div class="inspector-block"><p class="metric">Training loss <strong id="word-loss">—</strong></p><p class="small">Training raises the probability of the words that follow each context in the examples.</p></div>
+        <details><summary>Inside this model</summary><p class="small">Word IDs → learned embeddings → neural network → scores → probabilities.</p><p class="small">This model sees the last 3 words. One word is one token here; sentence-ending punctuation stays attached. LLM tokens can be word pieces.</p></details>
+        <details><summary>The 30 training sentences</summary><ul id="corpus"></ul></details>
+      </aside>
+    </div>
+    <p class="takeaway"><strong>Text generation</strong> repeats a numerical prediction: a probability distribution over the next token.</p>
+    <div class="llm-bridge"><span class="label">The connection to LLMs</span><p>Same next-token loop. A much larger network, vocabulary, context, and training corpus.</p><p class="small">This model learns its tiny sentence collection—not general language or facts about servers.</p></div>
+  </section>
+
+  <footer><span>One epoch = one pass through the training examples.</span><details><summary>Data &amp; demonstration</summary><p>The training controls replay saved checkpoints from the corresponding Python notebook. Predictions and next-token probabilities are computed from the checkpoint parameters. Each model trains for 50 epochs, with one full-batch update per epoch. Training changes parameters; prediction uses them.</p><p>Cars: 30 evenly spaced rows from the historical R <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html">cars dataset</a> (1920s), via <a href="https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/cars.csv">Rdatasets</a>. Speed in mph; stopping distance in feet. Energy observations and text sentences are teaching examples. Only training observations update model parameters.</p></details></footer>
+  <noscript>This lesson needs JavaScript for its interactive demonstrations.</noscript>
+</main>
+</body>
+</html>
